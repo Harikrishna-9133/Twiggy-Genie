@@ -5,3 +5,6 @@ psycopg[binary]
 pydantic-settings
 python-dotenv
 pandas
+
+langgraph
+langchain-google-genai
