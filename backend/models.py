@@ -129,3 +129,37 @@ class OrderItem(Base):
 
     order = relationship("Order", back_populates="items")
     dish = relationship("Dish")
+
+
+class UserProfile(Base):
+    __tablename__ = "user_profiles"
+
+    user_id = Column(String(36), primary_key=True)
+    diet = Column(String(20), nullable=False)
+    allergens = Column(JSON, nullable=False, default=list)
+    city = Column(String(100), nullable=False, index=True)
+    budget = Column(Float, nullable=False, default=500)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    api_tokens = relationship(
+        "EvalToken",
+        back_populates="user",
+        cascade="all, delete-orphan"
+    )
+
+
+class EvalToken(Base):
+    __tablename__ = "eval_tokens"
+
+    token_id = Column(String(36), primary_key=True)
+    user_id = Column(
+        String(36),
+        ForeignKey("user_profiles.user_id", ondelete="CASCADE"),
+        nullable=False,
+        index=True
+    )
+    token_hash = Column(String(64), nullable=False, unique=True, index=True)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    user = relationship("UserProfile", back_populates="api_tokens")
