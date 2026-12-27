@@ -154,3 +154,60 @@ class OrderItem(Base):
 
     order = relationship("Order", back_populates="items")
     dish = relationship("Dish")
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(String(36), primary_key=True)
+    diet = Column(String(20), nullable=False)
+    allergens = Column(JSON, nullable=False, default=list)
+    city = Column(String(100), nullable=False)
+    budget = Column(Float, nullable=False, default=500)
+    delivery_address = Column(String(500), nullable=True)
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
+
+
+class EvalToken(Base):
+    __tablename__ = "eval_tokens"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    token_hash = Column(String(64), nullable=False, unique=True, index=True)
+    user_id = Column(
+        String(36),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
+
+
+class OrderConfirmation(Base):
+    __tablename__ = "order_confirmations"
+
+    confirmation_id = Column(String(64), primary_key=True)
+    user_id = Column(
+        String(36),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    cart_id = Column(
+        String(100),
+        ForeignKey("carts.cart_id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    cart_snapshot = Column(JSON, nullable=False)
+    total = Column(Float, nullable=False)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+    used_at = Column(DateTime(timezone=True), nullable=True)
+    created_at = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
