@@ -211,3 +211,22 @@ class OrderConfirmation(Base):
         DateTime(timezone=True),
         server_default=func.now(),
     )
+    
+class UserPreference(Base):
+    __tablename__ = "user_preferences"
+
+    user_id = Column(
+        String(36),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    favourite_cuisines = Column(JSON, nullable=False, default=list)
+    preferred_restaurants = Column(JSON, nullable=False, default=list)
+    spice_preference = Column(String(30), nullable=True)
+    min_spice = Column(Integer, nullable=True)
+    preferred_budget = Column(Float, nullable=True)
+    default_delivery_address = Column(String(500), nullable=True)
+    recent_orders_summary = Column(JSON, nullable=False, default=list)
+    notes = Column(JSON, nullable=False, default=dict)
+    updated_at = Column(DateTime(timezone=True), server_default=func.now())
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
