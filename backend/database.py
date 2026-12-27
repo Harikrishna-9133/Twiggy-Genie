@@ -9,13 +9,14 @@ from backend.config import BASE_DIR
 
 load_dotenv(BASE_DIR / ".env")
 
-database_url = URL.create(
-    drivername="postgresql+psycopg",
-    username=os.getenv("DB_USER"),
-    password=os.getenv("DB_PASSWORD"),
-    host=os.getenv("DB_HOST", "localhost"),
-    port=int(os.getenv("DB_PORT", "5432")),
-    database=os.getenv("DB_NAME", "twiggy_genie"),
+database_url = os.getenv("DATABASE_URL")
+
+if not database_url:
+    raise ValueError("DATABASE_URL is not configured")
+
+engine = create_engine(
+    database_url,
+    pool_pre_ping=True,
 )
 
 engine = create_engine(
