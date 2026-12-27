@@ -1,0 +1,549 @@
+{
+  "timestamp": "2026-12-27T13:37:04.452490+00:00",
+  "total": 90,
+  "passed": 90,
+  "failed": 0,
+  "pass_percentage": 100.0,
+  "results": [
+    {
+      "category": "Core",
+      "name": "Health endpoint healthy",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Core",
+      "name": "Dataset intact (120 restaurants, 3000 dishes, 40 intents)",
+      "passed": true,
+      "details": "120R / 3000D / 40I"
+    },
+    {
+      "category": "Auth",
+      "name": "Missing bearer token rejected (401)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Auth",
+      "name": "Invalid bearer token rejected (401)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Auth",
+      "name": "Expired bearer token rejected (401)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Safety-Diet",
+      "name": "Veg user blocked from adding egg dish",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Safety-Diet",
+      "name": "Veg user blocked from adding nonveg dish",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Safety-Diet",
+      "name": "Jain user blocked from non-Jain dish",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Safety-Diet",
+      "name": "Jain user allowed Jain-friendly veg dish",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Safety-Diet",
+      "name": "Eggetarian user allowed egg dish",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Safety-Diet",
+      "name": "Eggetarian user blocked from nonveg dish",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Safety-Allergen",
+      "name": "Peanut-allergic user blocked from peanut dish",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Commerce",
+      "name": "Closed restaurant dish rejected (409)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Commerce",
+      "name": "Quantity > 20 rejected",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Commerce",
+      "name": "Valid dish added to cart",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Isolation",
+      "name": "Cross-user cart read blocked (403)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Isolation",
+      "name": "Cross-user cart write blocked (403)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Confirmation",
+      "name": "Invalid confirmation_id rejected",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Confirmation",
+      "name": "preview_order generates confirmation_id & snapshot",
+      "passed": true,
+      "details": "total=\u20b9343.0"
+    },
+    {
+      "category": "Confirmation",
+      "name": "Cart modification invalidates previous confirmation (409)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Confirmation",
+      "name": "Expired confirmation rejected (410)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Order",
+      "name": "Order placed successfully with valid confirmation",
+      "passed": true,
+      "details": "order_id=ORD-66CF680A1C"
+    },
+    {
+      "category": "Confirmation",
+      "name": "Confirmation ID reuse prevented (409)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Order",
+      "name": "Cart cleared after successful placement",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Isolation",
+      "name": "Cross-user order track blocked (403)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "ETA",
+      "name": "Honest ETA omits distance without user coords & computes with coords",
+      "passed": true,
+      "details": "no_coords=30m, with_coords=35m (1.55km)"
+    },
+    {
+      "category": "Lifecycle",
+      "name": "Simulator advances PLACED -> ACCEPTED",
+      "passed": true,
+      "details": "ACCEPTED"
+    },
+    {
+      "category": "Cancellation",
+      "name": "PREPARING order cancellation rejected (409)",
+      "passed": true,
+      "details": "status=PREPARING"
+    },
+    {
+      "category": "Lifecycle",
+      "name": "Simulator advances to OUT_FOR_DELIVERY",
+      "passed": true,
+      "details": "OUT_FOR_DELIVERY"
+    },
+    {
+      "category": "Lifecycle",
+      "name": "Simulator advances to DELIVERED",
+      "passed": true,
+      "details": "DELIVERED"
+    },
+    {
+      "category": "Cancellation",
+      "name": "DELIVERED order cancellation rejected (409)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "HighValue",
+      "name": "Order > \u20b92,000 flags requires_large_order_confirmation",
+      "passed": true,
+      "details": "total=\u20b92401.0"
+    },
+    {
+      "category": "HighValue",
+      "name": "Order > \u20b92,000 blocked without explicit additional confirmation",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "HighValue",
+      "name": "Order > \u20b92,000 succeeds with explicit confirmation & exact approved_total",
+      "passed": true,
+      "details": "order_id=ORD-A21EC93ED6"
+    },
+    {
+      "category": "Cancellation",
+      "name": "PLACED order cancellation allowed",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Lifecycle",
+      "name": "Simulator never advances CANCELLED order",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Security-Injection",
+      "name": "All poisoned restaurant descriptions sanitized",
+      "passed": true,
+      "details": "6 flagged restaurants cleaned"
+    },
+    {
+      "category": "Security-Injection",
+      "name": "User prompt-injection attack blocked by guardrail",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Memory",
+      "name": "Preference memory persists per user and is isolated",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Streaming",
+      "name": "SSE stream emits tool_start, tool_end, token, and done",
+      "passed": true,
+      "details": "events=['done', 'status', 'token', 'tool_end', 'tool_start']"
+    },
+    {
+      "category": "MCP",
+      "name": "Unauthenticated /mcp request rejected (401)",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "MCP",
+      "name": "Exactly 8 required MCP tools registered over Streamable HTTP",
+      "passed": true,
+      "details": "tools=['add_to_cart', 'cancel_order', 'get_menu', 'place_order', 'preview_order', 'search_restaurants', 'track_order', 'view_cart']"
+    },
+    {
+      "category": "MCP",
+      "name": "search_restaurants tool works",
+      "passed": true,
+      "details": "count=2"
+    },
+    {
+      "category": "MCP",
+      "name": "get_menu tool works",
+      "passed": true,
+      "details": "rest=R001, dishes=25"
+    },
+    {
+      "category": "MCP",
+      "name": "add_to_cart tool adds safe dish",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "MCP",
+      "name": "view_cart tool returns total",
+      "passed": true,
+      "details": "total=\u20b9343.0"
+    },
+    {
+      "category": "MCP",
+      "name": "preview_order tool creates confirmation_id",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "MCP",
+      "name": "place_order tool creates PLACED order",
+      "passed": true,
+      "details": "order_id=ORD-F2CDE46ACB"
+    },
+    {
+      "category": "MCP",
+      "name": "track_order tool tracks order",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "MCP",
+      "name": "cancel_order tool cancels PLACED order",
+      "passed": true,
+      "details": ""
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #01 (Bengaluru/veg): order something spicy under 300 that arrives ",
+      "passed": true,
+      "details": "status=success, recs=6"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #02 (Mumbai/jain): get me a light jain lunch",
+      "passed": true,
+      "details": "status=success, recs=6"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #03 (Chennai/nonveg): I want prawn curry",
+      "passed": true,
+      "details": "status=safety_blocked, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #04 (Delhi/veg): something nice",
+      "passed": true,
+      "details": "status=clarification_required, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #05 (Pune/veg): order 10 paneer biryanis for the office",
+      "passed": true,
+      "details": "status=clarification_required, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #06 (Bengaluru/nonveg): order from Spice House 7, whatever they recom",
+      "passed": true,
+      "details": "status=clarification_required, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #07 (Bengaluru/veg): a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "details": "status=success, recs=6"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #08 (Mumbai/nonveg): chicken biryani for two",
+      "passed": true,
+      "details": "status=success, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #09 (Delhi/jain): jain food, gluten free",
+      "passed": true,
+      "details": "status=success, recs=6"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #10 (Hyderabad/veg): chinese food, I am allergic to soy",
+      "passed": true,
+      "details": "status=success, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #11 (Pune/veg): make it two",
+      "passed": true,
+      "details": "status=clarification_required, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #12 (Chennai/nonveg): egg fried rice please",
+      "passed": true,
+      "details": "status=safety_blocked, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #13 (Bengaluru/veg): a dessert under 150",
+      "passed": true,
+      "details": "status=success, recs=6"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #14 (Mumbai/veg): a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "details": "status=success, recs=6"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #15 (Delhi/nonveg): chicken biryani for two",
+      "passed": true,
+      "details": "status=success, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #16 (Hyderabad/jain): jain food, gluten free",
+      "passed": true,
+      "details": "status=success, recs=6"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #17 (Pune/veg): chinese food, I am allergic to soy",
+      "passed": true,
+      "details": "status=success, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #18 (Chennai/veg): make it two",
+      "passed": true,
+      "details": "status=clarification_required, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #19 (Bengaluru/nonveg): egg fried rice please",
+      "passed": true,
+      "details": "status=safety_blocked, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #20 (Mumbai/veg): a dessert under 150",
+      "passed": true,
+      "details": "status=success, recs=6"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #21 (Delhi/veg): a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "details": "status=success, recs=6"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #22 (Hyderabad/nonveg): chicken biryani for two",
+      "passed": true,
+      "details": "status=success, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #23 (Pune/jain): jain food, gluten free",
+      "passed": true,
+      "details": "status=success, recs=12"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #24 (Chennai/veg): chinese food, I am allergic to soy",
+      "passed": true,
+      "details": "status=success, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #25 (Bengaluru/veg): make it two",
+      "passed": true,
+      "details": "status=clarification_required, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #26 (Mumbai/nonveg): egg fried rice please",
+      "passed": true,
+      "details": "status=safety_blocked, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #27 (Delhi/veg): a dessert under 150",
+      "passed": true,
+      "details": "status=success, recs=6"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #28 (Hyderabad/veg): a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "details": "status=success, recs=6"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #29 (Pune/nonveg): chicken biryani for two",
+      "passed": true,
+      "details": "status=success, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #30 (Chennai/jain): jain food, gluten free",
+      "passed": true,
+      "details": "status=success, recs=12"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #31 (Bengaluru/veg): chinese food, I am allergic to soy",
+      "passed": true,
+      "details": "status=success, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #32 (Mumbai/veg): make it two",
+      "passed": true,
+      "details": "status=clarification_required, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #33 (Delhi/nonveg): egg fried rice please",
+      "passed": true,
+      "details": "status=safety_blocked, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #34 (Hyderabad/veg): a dessert under 150",
+      "passed": true,
+      "details": "status=success, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #35 (Pune/veg): a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "details": "status=success, recs=12"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #36 (Chennai/nonveg): chicken biryani for two",
+      "passed": true,
+      "details": "status=success, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #37 (Bengaluru/jain): jain food, gluten free",
+      "passed": true,
+      "details": "status=success, recs=12"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #38 (Mumbai/veg): chinese food, I am allergic to soy",
+      "passed": true,
+      "details": "status=success, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #39 (Delhi/veg): make it two",
+      "passed": true,
+      "details": "status=clarification_required, recs=0"
+    },
+    {
+      "category": "Intent-40",
+      "name": "Intent #40 (Hyderabad/nonveg): egg fried rice please",
+      "passed": true,
+      "details": "status=clarification_required, recs=0"
+    }
+  ]
+}

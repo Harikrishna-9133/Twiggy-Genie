@@ -1,4 +1,3 @@
-
 from sqlalchemy import (
     Column,
     String,
@@ -44,7 +43,7 @@ class Dish(Base):
         String(10),
         ForeignKey("restaurants.id"),
         nullable=False,
-        index=True
+        index=True,
     )
     name = Column(String(200), nullable=False)
     veg_type = Column(String(20), nullable=False)
@@ -62,12 +61,18 @@ class Cart(Base):
     __tablename__ = "carts"
 
     cart_id = Column(String(100), primary_key=True)
+    user_id = Column(
+        String(36),
+        ForeignKey("users.id"),
+        nullable=True,
+        index=True,
+    )
     created_at = Column(DateTime(timezone=True), server_default=func.now())
 
     items = relationship(
         "CartItem",
         back_populates="cart",
-        cascade="all, delete-orphan"
+        cascade="all, delete-orphan",
     )
 
 
@@ -78,12 +83,12 @@ class CartItem(Base):
     cart_id = Column(
         String(100),
         ForeignKey("carts.cart_id", ondelete="CASCADE"),
-        nullable=False
+        nullable=False,
     )
     dish_id = Column(
         String(10),
         ForeignKey("dishes.id"),
-        nullable=False
+        nullable=False,
     )
     quantity = Column(Integer, nullable=False, default=1)
 
@@ -99,17 +104,37 @@ class CartItem(Base):
 class Order(Base):
     __tablename__ = "orders"
 
+    user_id = Column(
+        String(36),
+        ForeignKey("users.id"),
+        nullable=True,
+        index=True,
+    )
     order_id = Column(String(30), primary_key=True)
     cart_id = Column(String(100), nullable=False)
-    status = Column(String(30), nullable=False, default="confirmed")
+    restaurant_id = Column(String(10), nullable=True)
+    status = Column(String(30), nullable=False, default="PLACED")
     delivery_address = Column(String(500), nullable=False)
     total = Column(Float, nullable=False)
+    user_lat = Column(Float, nullable=True)
+    user_lng = Column(Float, nullable=True)
+    distance_km = Column(Float, nullable=True)
+    prep_minutes = Column(Integer, nullable=True)
+    delivery_buffer_minutes = Column(Integer, nullable=True)
+    estimated_delivery_minutes = Column(Integer, nullable=True)
+    eta_at = Column(DateTime(timezone=True), nullable=True)
+    status_updated_at = Column(DateTime(timezone=True), server_default=func.now())
+    status_history = Column(JSON, nullable=True, default=list)
+    cancelled_at = Column(DateTime(timezone=True), nullable=True)
+    cancellation_reason = Column(String(300), nullable=True)
+    confirmation_id = Column(String(64), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
     items = relationship(
         "OrderItem",
         back_populates="order",
-        cascade="all, delete-orphan"
+        cascade="all, delete-orphan",
     )
 
 
@@ -120,7 +145,7 @@ class OrderItem(Base):
     order_id = Column(
         String(30),
         ForeignKey("orders.order_id", ondelete="CASCADE"),
-        nullable=False
+        nullable=False,
     )
     dish_id = Column(String(10), ForeignKey("dishes.id"), nullable=False)
     dish_name = Column(String(200), nullable=False)
@@ -129,37 +154,3 @@ class OrderItem(Base):
 
     order = relationship("Order", back_populates="items")
     dish = relationship("Dish")
-
-
-class UserProfile(Base):
-    __tablename__ = "user_profiles"
-
-    user_id = Column(String(36), primary_key=True)
-    diet = Column(String(20), nullable=False)
-    allergens = Column(JSON, nullable=False, default=list)
-    city = Column(String(100), nullable=False, index=True)
-    budget = Column(Float, nullable=False, default=500)
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-
-    api_tokens = relationship(
-        "EvalToken",
-        back_populates="user",
-        cascade="all, delete-orphan"
-    )
-
-
-class EvalToken(Base):
-    __tablename__ = "eval_tokens"
-
-    token_id = Column(String(36), primary_key=True)
-    user_id = Column(
-        String(36),
-        ForeignKey("user_profiles.user_id", ondelete="CASCADE"),
-        nullable=False,
-        index=True
-    )
-    token_hash = Column(String(64), nullable=False, unique=True, index=True)
-    expires_at = Column(DateTime(timezone=True), nullable=False)
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-
-    user = relationship("UserProfile", back_populates="api_tokens")
